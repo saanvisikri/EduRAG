@@ -1,0 +1,253 @@
+:root{--bg:#211c2f;--panel:#2a2439;--line:#3d3652;--text:#e9e1d1;--muted:#aaa1ba;
+--green:#c4b6e6;--green-d:#6e5f99;--beige:#e9e1d1;--ink:#2a2439;--warn:#d9c59b}
+
+/* ---------------------------------------------------------------- foundations */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;display:flex;height:100vh;background:var(--bg);color:var(--text);
+  font:400 15px/1.75 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+*{scrollbar-width:thin;scrollbar-color:var(--green-d) transparent}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(110,95,153,.65);border-radius:8px}
+button,input,select{font:inherit}
+button,a,label.btn,summary,input,select,.card{
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible,a:focus-visible,summary:focus-visible,label.btn:focus-within{
+  outline:2px solid var(--green);outline-offset:3px}
+
+/* ---------------------------------------------------------------- sidebar */
+.side{width:298px;flex:0 0 298px;display:flex;flex-direction:column;
+  padding:32px 24px 24px;background:linear-gradient(180deg,var(--panel) 0%,var(--panel) 72%,rgba(33,28,47,.35) 100%);
+  border-right:1px solid var(--line);overflow-y:auto}
+.side h1{display:flex;align-items:center;gap:12px;margin:0;color:var(--beige);
+  font:600 29px/1.2 "Playfair Display",Georgia,serif;letter-spacing:-.02em}
+.brand-mark{width:36px;height:36px;flex:0 0 36px;color:var(--green)}
+.side .tag{margin:5px 0 0 48px;color:var(--muted);font-size:12px;line-height:1.5}
+
+h2{display:flex;align-items:center;gap:10px;margin:34px 0 12px;color:var(--muted);
+  font:600 10.5px/1.4 "Inter",system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+
+ul{list-style:none;margin:0 0 12px;padding:0}
+li{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:9px 2px;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--text);
+  transition:color .2s ease,padding-left .2s ease}
+li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+li button{display:grid;place-items:center;width:24px;height:24px;flex:0 0 24px;
+  background:transparent;border:1px solid transparent;border-radius:50%;
+  color:var(--muted);cursor:pointer;font-size:16px;line-height:1;
+  transition:color .2s ease,border-color .2s ease,background .2s ease,transform .12s ease}
+
+.small{font-size:12.5px;line-height:1.6;color:var(--muted);margin:7px 0}
+.side h2+p{font-size:12px;line-height:1.5;margin:2px 0 10px;color:var(--muted)}
+.foot{margin-top:auto;padding-top:22px;border-top:1px solid var(--line)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:9px 14px;border:1px solid var(--green-d);border-radius:9px;background:transparent;
+  color:var(--green);cursor:pointer;font-size:13px;font-weight:500;line-height:1.4;
+  transition:background .22s ease,border-color .22s ease,color .22s ease,
+    transform .12s ease,box-shadow .22s ease}
+.btn.solid{background:var(--green-d);color:#f4efe2;border-color:var(--green-d)}
+.btn.solid{border-radius:11px;font-weight:600;box-shadow:0 7px 18px rgba(33,28,47,.26)}
+.btn.add-book{display:flex;width:100%;margin-top:16px;padding:12px 16px;
+  background:var(--green-d);border-color:var(--green-d);border-radius:10px;
+  color:var(--beige);font-size:13.5px;font-weight:600;
+  box-shadow:0 7px 18px rgba(33,28,47,.28)}
+.link{background:none;border:0;color:var(--muted);text-decoration:underline;
+  text-decoration-color:var(--green-d);text-underline-offset:4px;cursor:pointer;
+  font-size:12.5px;padding:8px 0;transition:color .2s ease,transform .12s ease}
+
+input[type=password],#q,select{width:100%;padding:10px 12px;border-radius:9px;
+  border:1px solid var(--line);background:rgba(33,28,47,.55);color:var(--text);
+  font-size:13.5px;margin-bottom:9px;
+  transition:border-color .22s ease,box-shadow .22s ease,background .22s ease}
+select{width:auto;margin:0;padding:7px 10px;cursor:pointer}
+input:focus,select:focus{outline:2px solid var(--green-d);outline-offset:2px;
+  border-color:var(--green-d);box-shadow:0 0 0 4px rgba(110,95,153,.22);
+  background:rgba(33,28,47,.8)}
+input::placeholder{color:var(--muted);opacity:.8}
+#saveKey{width:100%;margin-top:2px;font-size:12.5px}
+.pill{font-size:10px;letter-spacing:.04em;text-transform:none;margin:0;color:var(--green);white-space:nowrap}
+
+/* ---------------------------------------------------------------- tabs + panes */
+main{flex:1;display:flex;flex-direction:column;min-width:0;background:var(--bg);
+  --gutter:clamp(16px,2.2vw,30px);--col:760px}
+nav{display:flex;gap:2px;flex:0 0 auto;padding:20px var(--gutter) 0;
+  border-bottom:1px solid var(--line)}
+.tab{position:relative;background:none;border:0;border-bottom:2px solid transparent;
+  color:var(--muted);padding:9px 3px 14px;margin-right:32px;cursor:pointer;
+  font-size:13px;font-weight:500;letter-spacing:.02em;
+  transition:color .25s ease,border-color .25s ease,transform .12s ease}
+.tab.on{color:var(--beige);border-color:var(--green);font-weight:600}
+.pane{display:none;flex:1;min-height:0;flex-direction:column}
+.pane.on{display:flex}
+#chat,#studyOut{flex:1;overflow-y:auto;padding:34px var(--gutter);scroll-behavior:smooth}
+#chat:has(> .empty){display:flex;flex-direction:column}
+
+/* ---------------------------------------------------------------- hero / empty state */
+.empty{width:100%;max-width:620px;margin:auto;text-align:center;color:var(--muted)}
+.hero-art{position:relative;width:230px;height:190px;margin:0 auto 24px;display:grid;place-items:center;
+  color:var(--green);animation:float 9s ease-in-out infinite}
+.hero-art::before{content:"";position:absolute;inset:14px;border-radius:50%;
+  background:radial-gradient(circle,rgba(196,182,230,.18) 0%,rgba(196,182,230,0) 68%);
+  filter:blur(4px)}
+.hero-art svg{position:relative;width:100%;height:100%;overflow:visible}
+.hero-sparks{color:var(--warn)}
+.empty h3{margin:0 0 16px;color:var(--beige);
+  font:600 clamp(33px,4.2vw,50px)/1.16 "Playfair Display",Georgia,serif;letter-spacing:-.02em;
+  text-wrap:balance;overflow-wrap:break-word}
+.empty p{max-width:520px;margin:0 auto;font-size:15px;line-height:1.85;
+  text-wrap:pretty;overflow-wrap:break-word}
+
+/* ---------------------------------------------------------------- chat */
+.msg{max-width:var(--col);margin:0 auto 30px;position:relative}
+.msg.user{display:flex;justify-content:flex-end}
+.user div{max-width:78%;padding:12px 18px;border-radius:18px 18px 5px 18px;
+  background:#dcd2bd;color:var(--ink);font-size:14.5px;line-height:1.7;
+  box-shadow:0 6px 16px rgba(33,28,47,.24);animation:bubbleIn .4s ease-out both}
+.answer{color:var(--text);font-size:15px;line-height:1.85}
+.msg.answer>*,#studyOut.answer>*{animation:fadeUp .45s ease-out both}
+.answer p{margin:0 0 14px}
+.answer b{font-weight:600;color:var(--beige)}
+.answer ul{list-style:disc;margin:0 0 14px;padding-left:22px}
+.answer li{display:list-item;border:0;padding:3px 0;font-size:inherit}
+.answer li::marker{color:var(--green)}
+.answer h4{margin:26px 0 8px;color:var(--beige);
+  font:600 20px/1.35 "Playfair Display",Georgia,serif;letter-spacing:-.01em}
+sup{font-size:.72em}
+sup a{display:inline-block;padding:1px 4px;margin-left:1px;border-radius:5px;
+  background:rgba(196,182,230,.12);color:var(--green);text-decoration:none;
+  font-weight:600;font-size:10.5px;line-height:1.2;
+  transition:background .2s ease,color .2s ease,transform .12s ease}
+.webnote{margin:0 0 18px;padding:10px 16px;border-left:3px solid var(--warn);
+  border-radius:0 10px 10px 0;background:rgba(217,197,155,.06);
+  color:var(--warn);font-size:13.5px;line-height:1.7}
+.webnote a{color:var(--warn);text-decoration:underline;text-underline-offset:3px}
+.srcs{margin-top:22px;padding-top:14px;border-top:1px solid var(--line);
+  font-size:13px;color:var(--muted)}
+details{margin:3px 0}
+.srcs details{margin:2px 0;border-bottom:1px solid var(--line)}
+.srcs details:last-child{border-bottom:0}
+.srcs summary{padding:9px 2px;list-style:none;cursor:pointer;color:var(--muted);
+  transition:color .2s ease,transform .12s ease}
+.srcs summary::-webkit-details-marker{display:none}
+.srcs summary::before{content:"›";display:inline-block;margin-right:8px;
+  color:var(--green);font-size:16px;line-height:0;transition:transform .25s ease}
+.srcs details[open] summary::before{transform:rotate(90deg)}
+details p{margin:2px 0 12px;padding:10px 14px;border-left:2px solid var(--line);
+  border-radius:0 8px 8px 0;background:rgba(42,36,57,.45);
+  color:#cfc8dc;font-size:13.5px;line-height:1.75}
+.meta{margin-top:16px;font-size:11.5px;letter-spacing:.04em;color:var(--muted)}
+.note{margin-bottom:10px;padding:9px 14px;border-left:3px solid var(--warn);
+  border-radius:0 8px 8px 0;background:rgba(217,197,155,.06);
+  color:var(--warn);font-size:13px;line-height:1.65}
+.dots{color:var(--muted);font-size:14px}
+.dots::after{content:"···";display:inline-block;margin-left:6px;letter-spacing:2px;
+  animation:pulseDots 1.5s ease-in-out infinite}
+
+/* ---------------------------------------------------------------- composer */
+form{flex:0 0 auto;padding:16px var(--gutter) 20px;
+  border-top:1px solid var(--line);background:var(--bg)}
+.opts{display:flex;gap:26px;align-items:center;flex-wrap:wrap;
+  max-width:var(--col);margin:0 auto 14px;font-size:12.5px;color:var(--muted)}
+.opts label{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.opts select{padding:4px 8px;margin-left:4px;font-size:12.5px}
+.opts input[type=checkbox]{width:14px;height:14px;margin:0 5px 0 0;
+  accent-color:var(--green-d);cursor:pointer}
+.row{display:flex;gap:12px;align-items:stretch;max-width:var(--col);margin:0 auto}
+#q{flex:1;min-width:0;margin:0;padding:13px 18px;border-radius:11px;
+  background:rgba(42,36,57,.55);box-shadow:0 6px 18px rgba(33,28,47,.2);font-size:14.5px}
+.row .btn{padding:0 26px;border-radius:11px;font-weight:600;
+  box-shadow:0 8px 20px rgba(33,28,47,.25)}
+
+/* ---------------------------------------------------------------- study tools */
+.study-bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;flex:0 0 auto;
+  padding:22px var(--gutter) 16px;border-bottom:1px solid var(--line)}
+.study-bar select{min-width:180px;max-width:280px;padding:9px 12px}
+.study-bar .btn{padding:9px 16px;border-radius:9px}
+#studyOut>.small{max-width:var(--col);margin:20px auto}
+.card{position:relative;max-width:var(--col);margin:0 auto 12px;padding:18px 22px;
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  color:var(--text);cursor:pointer;box-shadow:0 4px 14px rgba(33,28,47,.2);
+  transition:transform .12s ease,box-shadow .25s ease,border-color .25s ease}
+.card.open{border-color:var(--green-d)}
+.card b{display:block;color:var(--beige);font-size:15px;font-weight:600;line-height:1.6}
+.card .a{display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);
+  color:var(--green);font-size:14px;line-height:1.75;animation:fadeUp .28s ease-out both}
+.card.open .a{display:block}
+
+/* ---------------------------------------------------------------- motion + responsive */
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes bubbleIn{from{opacity:0;transform:translateY(6px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes pulseDots{0%,100%{opacity:.25}50%{opacity:1}}
+
+@media(max-width:1000px){
+  .side{width:258px;flex-basis:258px;padding:28px 20px 22px}
+}
+@media(max-width:760px){
+  body{flex-direction:column;height:auto;min-height:100vh}
+  .side{width:auto;flex-basis:auto;border-right:0;border-bottom:1px solid var(--line);
+    padding:20px 18px 16px}
+  .side h2{margin:22px 0 8px}
+  .side h1{font-size:26px}
+  .brand-mark{width:32px;height:32px;flex-basis:32px}
+  .side .tag{margin-left:44px}
+  .btn.add-book{margin-top:12px;padding:10px 14px}
+  .foot{margin-top:16px;padding-top:14px}
+  main{min-height:0;--gutter:20px}
+  nav{padding-top:10px;padding-bottom:0}
+  .tab{margin-right:24px}
+  #chat,#studyOut{padding-top:28px;padding-bottom:28px;min-height:55vh}
+  .hero-art{width:180px;height:150px;margin-bottom:16px}
+  .row{flex-wrap:wrap}
+  .row .btn{width:100%;padding:12px}
+}
+
+/* pointer-only polish: never leaves a "stuck" hover on touch screens */
+@media(hover:hover){
+  ::-webkit-scrollbar-thumb:hover{background:var(--green-d)}
+  #docs li:hover{padding-left:6px;color:var(--beige)}
+  li button:hover{color:var(--warn);border-color:var(--line);background:rgba(217,197,155,.08)}
+  .btn:hover{background:rgba(196,182,230,.12)}
+  .btn.solid:hover{background:var(--green)}
+  .btn.solid:hover{transform:translateY(-1px);box-shadow:0 11px 24px rgba(33,28,47,.34)}
+  .btn.add-book:hover{background:var(--green);border-color:var(--green);color:var(--ink);
+    transform:translateY(-1px);box-shadow:0 12px 24px rgba(33,28,47,.36)}
+  .link:hover{color:var(--beige)}
+  .tab:hover{color:var(--text)}
+  sup a:hover{background:var(--green);color:var(--ink)}
+  .srcs summary:hover{color:var(--beige)}
+  .row .btn:hover{transform:translateY(-1px);box-shadow:0 12px 26px rgba(33,28,47,.34)}
+  .study-bar .btn:hover{transform:translateY(-1px)}
+  .card:hover{transform:translateY(-2px);border-color:var(--green-d);
+    box-shadow:0 12px 26px rgba(33,28,47,.32)}
+}
+
+/* press feedback works on touch as well as mouse */
+.btn:active,.btn.solid:active,.row .btn:active,.btn.add-book:active,
+#send:active,#saveKey:active,.tab:active,.link:active,#sample:active,
+li button:active,.card:active,sup a:active,.srcs summary:active{
+  transform:scale(.97)}
+
+@media(pointer:coarse),(max-width:760px){
+  .btn,#saveKey,#send,.tab,.link,#sample,li button,select,
+  input:not([type=checkbox]):not([hidden]),.card,.srcs summary{
+    min-height:44px}
+  .tab{padding-top:12px;padding-bottom:12px}
+  .link{padding-top:12px;padding-bottom:12px}
+  li button{width:44px;min-width:44px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  html,#chat,#studyOut{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important}
+  .btn:active,.btn.solid:active,.row .btn:active,.btn.add-book:active,
+  #send:active,#saveKey:active,.tab:active,.link:active,#sample:active,
+  li button:active,.card:active,sup a:active,.srcs summary:active,
+  .btn:hover,.tab:hover,.card:hover,.row .btn:hover,.study-bar .btn:hover{
+    transform:none!important}
+}
