@@ -65,6 +65,7 @@ My first version used TF-IDF, which only matches exact words. If I asked "What i
 ## If I keep working on it
 
 - Cross-encoder reranking so the top results are better
-- OCR for scanned books
+- OCR or OXR for scanned books
 - A separate library for each user
 - A proper test set to measure retrieval (recall@k), instead of just trusting my own testing I want to use a proper analysation matrix
+- Test with a larger dataset and more complex questions
